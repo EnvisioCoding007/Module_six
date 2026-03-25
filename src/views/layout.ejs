@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <%- body %>
+  <script src="/javascript.js"></script>
+  <script>
+  // This listens for the page appearing on the screen
+  window.addEventListener('pageshow', function (event) {
+    // 'event.persisted' is true ONLY if the browser loaded this from its photographic memory (bfcache)
+    if (event.persisted) {
+      // Force the browser to throw away the photo and ask the server for a fresh copy!
+      window.location.reload(); 
+    }
+  });
+</script>
+  </body>
+  </html>

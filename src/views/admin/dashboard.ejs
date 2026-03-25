@@ -1,0 +1,65 @@
+<link rel="stylesheet" href="/dashboard.css">
+
+<h1>Admin Dashboard</h1>
+<h1>Welcome, <%= admin.name%>!</h1>
+<a href="/admin/newUser" class="btn-add-user">Add New User</a>
+
+
+<div style="margin: 15px 0;">
+  <input type="text" id="searchInput" placeholder="Search by name or email">
+  <button onclick="searchTable()">Search</button>
+</div>
+
+<% if (users && users.length > 0) { %>
+  <table id="user-table" class="table dt-responsive nowrap" style="width:100%">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <!-- <th>Verified</th> -->
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(user => { %>
+        <tr>
+          <td><%= user.name %></td>
+          <td><%= user.email %></td>
+          <!--<td><%= user.is_verified ? 'Yes' : 'No' %></td> -->
+          <td>
+            <a href="/admin/edit-user?id=<%= user.id %>" class="action-edit">Edit</a> |
+            <a href="/admin/block-user?id=<%= user._id %>" class="action-block" onclick="return confirm('Are you sure you want to <%= user.is_blocked ? 'unblock' : 'block' %> this user?');">
+              <%= user.is_blocked ? 'Unblock' : 'Block' %>
+            </a> |
+            <a href="/admin/delete-user?id=<%= user.id %>" class="action-delete" onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } else { %>
+  <p>No users found.</p>
+<% } %>
+
+<br>
+<a href="/admin/home" class="btn-home">Go to Home</a>
+
+<script src="/dashboard.js"></script>
+
+
+<script>
+  function searchTable() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const rows = document.querySelectorAll('#user-table tbody tr');
+
+    rows.forEach(row => {
+      const name = row.cells[0].textContent.toLowerCase();
+      const email = row.cells[1].textContent.toLowerCase();
+      if (name.includes(input) || email.includes(input)) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>

@@ -1,0 +1,55 @@
+
+
+<link rel="stylesheet" href="/style.css">
+
+<section class="container">
+  <div class="login-container">
+    <div class="circle circle-one"></div>
+
+    <div class="form-container">
+      <h1 class="opacity">REGISTER</h1>
+
+      <% if (typeof message !== 'undefined') { %>
+        <h4 class="opacity" style="color: rgb(245, 249, 8);"><%= message %></h4>
+      <% } %>
+
+      <form id="registerForm" action="/register" method="post">
+        <input type="text" name="name" id="name" placeholder="NAME"/>
+        <input type="email" name="email" id="email" placeholder="EMAIL"/>
+        <input type="password" name="password" id="password" placeholder="PASSWORD"/>
+        <p id="errorMessage" style="color:red; display:none; margin-top:10px;"></p>
+        <button class="opacity" type="submit">REGISTER</button>
+      </form>
+
+      <div class="register-forget opacity">
+        <a href="/login">ALREADY HAVE AN ACCOUNT?</a>
+      </div>
+    </div>
+
+    <div class="circle circle-two"></div>
+  </div>
+  <div class="theme-btn-container"></div>
+</section>
+
+
+<script>
+
+  const regForm = document.getElementById('registerForm');
+  const errorMessage = document.getElementById('errorMessage');
+
+  regForm.addEventListener('submit',function(event){
+
+    const nameValue = document.getElementById('name').value;
+    const emailValue = document.getElementById('email').value;
+    const passwordValue = document.getElementById('password').value;
+
+    if(nameValue.trim()===''||emailValue.trim()===''||passwordValue.trim()===''){
+      event.preventDefault();
+
+      errorMessage.innerText= 'Error: Please fill in the form.';
+      errorMessage.style.display = 'block';
+    } else {
+      errorMessage.style.display = 'none';
+    }
+  });
+</script>

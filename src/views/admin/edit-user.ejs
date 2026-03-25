@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="/style.css">
+
+<section class="container">
+  <div class="form-wrapper">
+    <div class="circle circle-one"></div>
+    <div class="login-container">
+      <div class="form-container">
+        <h1 class="opacity">Edit User</h1>
+
+        <% if (typeof message !== 'undefined') { %>
+          <h4 class="opacity" style="color: rgb(243, 12, 12);"><%= message %></h4>
+        <% } %>
+
+        <form id="editForm" action="/admin/edit-user" method="post">
+          <input type="text" name="name" id="name" placeholder="Enter Name" value="<%= user.name %>" />
+          <input type="email" name="email" id="email" placeholder="Enter Email" value="<%= user.email %>"/>
+
+          <input type="hidden" name="id" value="<%= user._id %>" />
+          <p id="errorMessage" style="color:red; display:none; margin-top:10px;"></p>
+          <button class="opacity" type="submit">Update User</button>
+        </form>
+
+        <div class="back-link opacity">
+          <a href="/admin/dashboard">Back to Dashboard</a>
+        </div>
+      </div>
+    </div>
+    <div class="circle circle-two"></div>
+  </div>
+</section>
+
+<script src="/javascript.js"></script>
+
+
+
+
+<script>
+
+  const editForm = document.getElementById('editForm');
+  const errorMessage = document.getElementById('errorMessage');
+
+  editForm.addEventListener('submit',function(event){
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+
+    if(name.trim()===''||email.trim()===''){
+      event.preventDefault();
+
+      errorMessage.innerText = 'Please fill in the form.';
+      errorMessage.style.display = 'block';
+    } else {
+      errorMessage.style.display = 'none';
+    }
+  })
+</script>

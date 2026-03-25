@@ -1,0 +1,52 @@
+
+
+<link rel="stylesheet" href="/style.css">
+
+<section class="container">
+  <div class="login-container">
+    <div class="circle circle-one"></div>
+
+    <div class="form-container">
+      <h1 class="opacity">LOGIN</h1>
+
+      <% if (typeof message !== 'undefined') { %>
+        <h4 class="opacity" style="color: rgb(243, 12, 12)";"><%= message %></h4>
+      <% } %>
+
+      <form id="loginForm" action="/login" method="post">
+        <input type="email" name="email" id="email" placeholder="EMAIL"/>
+        <input type="password" name="password" id="password" placeholder="PASSWORD"/>
+        <p id="errorMessage" style="color: red; display: none; margin-top: 10px;"></p>
+        <button class="opacity" type="submit">SUBMIT</button>
+      </form>
+
+      <div class="register-forget opacity">
+        <a href="/register">REGISTER</a>
+        
+      </div>
+    </div>
+
+    <div class="circle circle-two"></div>
+  </div>
+  <div class="theme-btn-container"></div>
+</section>
+
+
+<script>
+    
+    const form = document.getElementById('loginForm');
+    const errorMessage = document.getElementById('errorMessage');
+
+    form.addEventListener('submit', function(event) {
+        const emailValue = document.getElementById('email').value;
+        const passwordValue = document.getElementById('password').value;
+
+        if (emailValue.trim() === '' || passwordValue.trim() === '') {
+            event.preventDefault();
+            errorMessage.innerText = "Error: Please fill out all fields before submitting.";
+            errorMessage.style.display = "block";
+        } else {
+            errorMessage.style.display = "none";
+        }
+    });
+</script>
