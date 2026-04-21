@@ -33,23 +33,45 @@
 
 
 <script>
-
   const regForm = document.getElementById('registerForm');
   const errorMessage = document.getElementById('errorMessage');
 
-  regForm.addEventListener('submit',function(event){
+  regForm.addEventListener('submit', function(event) {
 
     const nameValue = document.getElementById('name').value;
     const emailValue = document.getElementById('email').value;
     const passwordValue = document.getElementById('password').value;
 
-    if(nameValue.trim()===''||emailValue.trim()===''||passwordValue.trim()===''){
+    // Check for empty fields
+    if (nameValue.trim() === '' || emailValue.trim() === '' || passwordValue.trim() === '') {
       event.preventDefault();
-
-      errorMessage.innerText= 'Error: Please fill in the form.';
+      errorMessage.innerText = 'Error: Please fill in all fields.';
       errorMessage.style.display = 'block';
-    } else {
-      errorMessage.style.display = 'none';
+      return; 
     }
+
+    // Define the Regex rules
+    const nameRegex = /^[a-zA-Z0-9]/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{4,}$/;
+
+    
+    if (!nameRegex.test(nameValue)) {
+      event.preventDefault();
+      errorMessage.innerText = 'Name cannot start with a symbol.';
+      errorMessage.style.display = 'block';
+      return;
+    }
+
+    
+    if (!passwordRegex.test(passwordValue)) {
+      event.preventDefault();
+      
+      errorMessage.innerText = 'Password must be at least 4 characters long and include an uppercase letter, a lowercase letter, and a symbol.';
+      errorMessage.style.display = 'block';
+      return;
+    }
+
+    
+    errorMessage.style.display = 'none';
   });
 </script>
